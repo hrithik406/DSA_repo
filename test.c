@@ -1,5 +1,5 @@
-// #include<stdio.h>
-// #include<stdlib.h>
+#include<stdio.h>
+#include<stdlib.h>
 
 // int linearSearch(int key, int arr[10], int n){
 //     for (int i=0; i<n; i++) {
@@ -55,21 +55,75 @@
 //     printf("the sorted array is: %d",arr);
 // }
 
-#include <stdio.h>
-#include<stdlib.h>
+// #include <stdio.h>
+// #include<stdlib.h>
 
-int main(){
-    int arr[]={10,30,20,40,60,50};
-    int len = sizeof(arr)/sizeof(arr[0]);
-    for(int i=0;i<len-1;i++){
-        if(arr[i]>arr[i+1]){
-            int temp = arr[i];
-            arr[i] = arr[i+1];
-            arr[i+1] = temp;
+// int main(){
+//     int arr[]={10,30,20,40,60,50};
+//     int len = sizeof(arr)/sizeof(arr[0]);
+//     for(int i=0;i<len-1;i++){
+//         if(arr[i]>arr[i+1]){
+//             int temp = arr[i];
+//             arr[i] = arr[i+1];
+//             arr[i+1] = temp;
+//         }
+//     }
+//     printf("the sorted array is: ");
+//     for (int i= 0; i<len; i++) {
+//         printf("%d ", arr[i]);
+//     }
+// }
+
+
+
+int binarySearch(int arr[], int key, int n){
+    int l = arr[0];
+    int r = arr[-1];
+    for (int i=0; i>=0; i++){
+        int mid = (l+r)/2;
+        if(arr[mid] == key){
+            return mid;
+        }
+        if(arr[mid-1] == key){
+            return (mid - 1);
+        }
+        if(arr[mid+1] == key){
+            return (mid + 1);
+        }
+        else if(arr[mid]>key){
+            r = mid - 2;
+        }
+        else{
+            l = mid + 2;
         }
     }
-    printf("the sorted array is: ");
-    for (int i= 0; i<len; i++) {
+    return -1;
+}
+
+int main(){
+    int n,key;
+    printf("enter the size of an array: \n");
+    scanf("%d",&n);
+    int arr[n];
+    printf("enter the elements of an array: \n");
+    for(int i=0; i<n; i++){
+        scanf("%d",&arr[i]); 
+    }
+    printf("the array is: \n");
+    for (int i= 0; i<n; i++) {
         printf("%d ", arr[i]);
     }
+    printf("\n");
+    printf("enter the key: ");
+    scanf("%d",&key);
+    int result = binarySearch(arr,key,n);
+    if (result != -1)
+    {
+        printf("key found at index: %d",result);
+    }
+    else{
+        printf("key Not Found");
+    }
+
+    
 }
